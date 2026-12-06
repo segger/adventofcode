@@ -3,6 +3,8 @@ package se.johannalynn.adventofcode.y2018
 import java.io.File
 import java.io.FileNotFoundException
 import java.util.HashMap
+import java.util.Locale
+import java.util.Locale.getDefault
 import java.util.Scanner
 
 object Day2 {
@@ -58,7 +60,7 @@ object Day2 {
 
     private fun hash(id: String): Int {
         var sum = 0
-        id.toUpperCase().toCharArray().forEachIndexed { index, it ->  sum += ((index+1) * (it.toInt() - 64) ) }
+        id.uppercase(getDefault()).toCharArray().forEachIndexed { index, it ->  sum += ((index+1) * (it.toInt() - 64) ) }
         return sum
     }
 

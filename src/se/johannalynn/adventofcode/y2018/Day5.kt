@@ -21,9 +21,9 @@ object Day5 {
                 continue
             var match = false
             if(c.isLowerCase())
-                match = before == c.toUpperCase()
+                match = before == c.uppercaseChar()
             if(c.isUpperCase())
-                match = before == c.toLowerCase()
+                match = before == c.lowercaseChar()
 
             if(!match) {
                 polymer += c
@@ -57,7 +57,7 @@ object Day5 {
 
             var letter = 'A'
             while(letter <= 'Z') {
-                val regex = "[" + letter.toLowerCase() + letter + "]";
+                val regex = "[" + letter.lowercaseChar() + letter + "]";
                 val input = next.replace(Regex(regex),"")
                 val length = collapse(input)
                 if (length < minLength) {
